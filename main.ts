@@ -20,6 +20,9 @@ function validate(line: string): string {
   if (/[\u0000-\u001f\u007f]/.test(line)) {
     throw new Error("entry must be a single line without control characters");
   }
+  if (!/friday/i.test(line)) {
+    throw new Error("entry must actually be about deploying on a Friday");
+  }
   return line;
 }
 
